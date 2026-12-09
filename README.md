@@ -122,11 +122,12 @@ Notes worth knowing:
 | `/inatrace/` | authored here | section index and architecture |
 | `/inatrace/frontend/` | [`agstack/inatrace-frontend`](https://github.com/agstack/inatrace-frontend) `docs/` | submodule → Hugo mount → content adapter |
 | `/inatrace/backend/` | [`agstack/inatrace-backend`](https://github.com/agstack/inatrace-backend) `docs/` | submodule → Hugo mount → content adapter |
+| `/inatrace/mobile/` | [`agstack/inatrace-mobile`](https://github.com/agstack/inatrace-mobile) `docs/` | submodule → Hugo mount → content adapter |
 | `/inatrace/platform/` | [`agstack/inatrace-platform`](https://github.com/agstack/inatrace-platform) `docs/` | submodule → Hugo mount → content adapter |
 | `/contributing/` | authored here | local |
 
 Only repositories with a substantial `docs/` directory are imported: today `pancake`
-and the INATrace frontend, backend and platform. Everything else documents
+and the INATrace frontend, backend, mobile app and platform. Everything else documents
 itself in a `README.md`, which is a content problem rather than a pipeline problem.
 
 ## Adding a repository
@@ -151,7 +152,8 @@ content/                                    sections live at the root: the site 
 ├── contributing/multi-repo.md              how the pipeline works
 ├── inatrace/
 │   ├── _index.md                           section index (authored here)
-│   └── frontend/, backend/, platform/      each a section index + content adapter
+│   └── frontend/, backend/, mobile/,       each a section index + content adapter
+│       platform/
 └── pancake/
     ├── _index.md                           section index (authored here)
     └── _content.gotmpl                     content adapter (imported files -> pages)
@@ -227,7 +229,7 @@ other projects' documentation, and displaying a document does not re-license it.
 |---|---|
 | Documentation authored here (`content/`) | [CC BY-SA 4.0](LICENSE) |
 | The site itself — `layouts/`, `assets/`, `config/`, Docker, CI | [Apache-2.0](LICENSE-CODE) |
-| Documentation imported from a component repository | that repository's licence — currently [EUPL-1.2](https://github.com/agstack/pancake/blob/main/LICENSE) for PANCAKE, [MPL-2.0](https://github.com/agstack/inatrace-backend/blob/main/LICENSE) for the INATrace frontend and backend, [Apache-2.0](https://github.com/agstack/inatrace-platform/blob/main/LICENSE) for the INATrace platform |
+| Documentation imported from a component repository | that repository's licence — currently [EUPL-1.2](https://github.com/agstack/pancake/blob/main/LICENSE) for PANCAKE, [MPL-2.0](https://github.com/agstack/inatrace-backend/blob/main/LICENSE) for the INATrace frontend, backend and mobile app, [Apache-2.0](https://github.com/agstack/inatrace-platform/blob/main/LICENSE) for the INATrace platform |
 
 Imported pages state their licence in the banner at the top of every page, driven
 by `$license` in that section's content adapter. The full explanation is at

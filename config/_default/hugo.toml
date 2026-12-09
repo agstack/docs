@@ -111,6 +111,11 @@ disablePathToLower = false
     source = "external/inatrace-backend/docs/images"
     target = "static/inatrace/backend/images"
 
+  # No images/ mount: the mobile app's docs/ has none.
+  [[module.mounts]]
+    source = "external/inatrace-mobile/docs"
+    target = "assets/imported/inatrace-mobile"
+
   # No images/ mount: the platform's docs/ has none. Its docs/video/ holds the
   # tooling that records the tutorial, not pages, and the adapter only matches
   # top-level *.md, so it is not published.

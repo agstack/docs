@@ -111,6 +111,18 @@ disablePathToLower = false
     source = "external/inatrace-backend/docs/images"
     target = "static/inatrace/backend/images"
 
+  # No images/ mount: the platform's docs/ has none. Its docs/video/ holds the
+  # tooling that records the tutorial, not pages, and the adapter only matches
+  # top-level *.md, so it is not published.
+  [[module.mounts]]
+    source = "external/inatrace-platform/docs"
+    target = "assets/imported/inatrace-platform"
+
+# Embeds from the youtube shortcode use youtube-nocookie.com, which sets no
+# cookies until the reader plays the video.
+[privacy.youTube]
+  privacyEnhanced = true
+
 [params]
   copyright = "The AgStack Foundation"
   github_repo = "https://github.com/agstack/docs"

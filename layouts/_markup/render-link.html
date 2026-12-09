@@ -18,7 +18,25 @@
 {{- $href := $dest -}}
 {{- $u := urls.Parse $dest -}}
 
-{{- if and (not $u.IsAbs) (not (hasPrefix $dest "#")) (hasSuffix (lower $u.Path) ".md") -}}
+{{- /*
+  An imported page may also point outside its repo's docs/ directory — the
+  platform's deploy.md links `../deploy/server/`. Nothing outside docs/ is
+  published here, so send the reader to that file on GitHub. The URL is
+  repo-root-relative: docs/../x is x. `blob/` also works for directories, as
+  GitHub redirects it to `tree/`.
+*/ -}}
+{{- $outside := and $.Page.Params.imported_file (not $u.IsAbs) (hasPrefix $u.Path "../") -}}
+{{- if $outside -}}
+  {{- $rel := path.Clean (printf "docs/%s" $u.Path) -}}
+  {{- if hasPrefix $rel "../" -}}
+    {{- warnf "render-link: %q linked from %q leaves the repository" $dest $.Page.RelPermalink -}}
+  {{- else -}}
+    {{- $href = printf "https://github.com/%s/blob/%s/%s" $.Page.Params.imported_from $.Page.Params.github_branch $rel -}}
+    {{- with $u.Fragment -}}
+      {{- $href = printf "%s#%s" $href . -}}
+    {{- end -}}
+  {{- end -}}
+{{- else if and (not $u.IsAbs) (not (hasPrefix $dest "#")) (hasSuffix (lower $u.Path) ".md") -}}
   {{- $slug := path.BaseName $u.Path | lower | replaceRE `[_\s]+` "-" -}}
   {{- $target := $.Page.GetPage $slug -}}
   {{- if not $target -}}

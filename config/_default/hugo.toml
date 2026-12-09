@@ -118,6 +118,11 @@ disablePathToLower = false
     source = "external/inatrace-platform/docs"
     target = "assets/imported/inatrace-platform"
 
+# Embeds from the youtube shortcode use youtube-nocookie.com, which sets no
+# cookies until the reader plays the video.
+[privacy.youTube]
+  privacyEnhanced = true
+
 [params]
   copyright = "The AgStack Foundation"
   github_repo = "https://github.com/agstack/docs"

@@ -16,6 +16,9 @@ The pages in this section are imported from the `docs/` directory of
 commit this site pins as a git submodule. They are not editable here — open a
 pull request against that repository instead.
 
-New to it? The [video tutorial](https://www.youtube.com/watch?v=T2c82nCEWe0) starts
-from nothing: it clones the platform, creates a local VM with `inatrace vm create`,
-deploys INATrace there and checks it end to end.
+## Video tutorial
+
+New to it? The tutorial starts from nothing: it clones the platform, creates a local
+VM with `inatrace vm create`, deploys INATrace there and checks it end to end.
+
+{{< youtube id="T2c82nCEWe0" title="INATrace platform tutorial: from clone to a deploy" >}}

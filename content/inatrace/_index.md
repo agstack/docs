@@ -64,7 +64,10 @@ and sends mail over SMTP.
 |---|---|---|
 | [inatrace-frontend](https://github.com/agstack/inatrace-frontend) | Angular, TypeScript | [Web frontend](frontend/) — imported from its `docs/` |
 | [inatrace-backend](https://github.com/agstack/inatrace-backend) | Java, Spring Boot | [Backend](backend/) — imported from its `docs/` |
+| [inatrace-platform](https://github.com/agstack/inatrace-platform) | Python CLI, Docker Compose, Caddy | [Platform](platform/) — imported from its `docs/` |
 
 ## License
 
-All INATrace repositories are licensed under the **Mozilla Public License 2.0** (MPL-2.0).
+The INATrace application repositories (backend, frontend, mobile) are licensed under the
+**Mozilla Public License 2.0** (MPL-2.0). `inatrace-platform`, the tooling that runs and
+deploys them, is licensed under the **Apache License 2.0** (Apache-2.0).

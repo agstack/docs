@@ -16,5 +16,6 @@ The pages in this section are imported from the `docs/` directory of
 commit this site pins as a git submodule. They are not editable here — open a
 pull request against that repository instead.
 
-New to it? The [video tutorial](https://www.youtube.com/watch?v=T2c82nCEWe0) walks
-through the dev container, the dev stack and a first deploy.
+New to it? The [video tutorial](https://www.youtube.com/watch?v=T2c82nCEWe0) starts
+from nothing: it clones the platform, creates a local VM with `inatrace vm create`,
+deploys INATrace there and checks it end to end.

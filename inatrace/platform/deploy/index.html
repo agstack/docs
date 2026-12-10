@@ -1,0 +1,373 @@
+<!doctype html><html itemscope itemtype=http://schema.org/WebPage lang=en class=no-js data-theme-init><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,shrink-to-fit=no"><meta name=color-scheme content="light dark"><meta name=theme-color media="(prefers-color-scheme: light)" content="#ffffff"><meta name=theme-color media="(prefers-color-scheme: dark)" content="#000000"><style>html{background:Canvas;color:CanvasText}@media(prefers-color-scheme:dark){html{background:#0b0d12;color:#e6e6e6}}html[data-theme-init] *{transition:none!important}</style><script>(function(){const t="td-color-theme",n=localStorage.getItem(t);let e=n||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");e==="auto"&&(e=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),document.documentElement.setAttribute("data-bs-theme",e)})()</script><meta name=robots content="index, follow"><link rel=icon href=/favicon.ico><link rel=icon href=/favicon.svg type=image/svg+xml><link rel=icon href=/favicon-16x16.png type=image/png sizes=16x16><link rel=icon href=/favicon-32x32.png type=image/png sizes=32x32><link rel=icon href=/favicon-96x96.png type=image/png sizes=96x96><link rel=apple-touch-icon href=/apple-touch-icon.png><title>Deploy | AgStack Documentation</title><meta name=description content="Running INATrace on one server you reach with ssh: a VM in any cloud, Debian or Ubuntu, with Docker. Caddy at the edge serves HTTPS and routes like the dev stack ’s gateway; the frontend and backend images and MySQL run behind it.
+The platform brings the scheme: the Compose file, the Caddy configuration, backup scripts and a CLI that saves typing. What runs and how is yours to decide: the image versions, the registry, the domain, the mail server, what sits in front, where backups go. Nothing picks a version for you or updates on its own."><meta property="og:url" content="https://docs.agstack.org/inatrace/platform/deploy/"><meta property="og:site_name" content="AgStack Documentation"><meta property="og:title" content="Deploy"><meta property="og:description" content="Running INATrace on one server you reach with ssh: a VM in any cloud, Debian or Ubuntu, with Docker. Caddy at the edge serves HTTPS and routes like the dev stack ’s gateway; the frontend and backend images and MySQL run behind it.
+The platform brings the scheme: the Compose file, the Caddy configuration, backup scripts and a CLI that saves typing. What runs and how is yours to decide: the image versions, the registry, the domain, the mail server, what sits in front, where backups go. Nothing picks a version for you or updates on its own."><meta property="og:locale" content="en_us"><meta property="og:type" content="article"><meta property="article:section" content="inatrace"><meta itemprop=name content="Deploy"><meta itemprop=description content="Running INATrace on one server you reach with ssh: a VM in any cloud, Debian or Ubuntu, with Docker. Caddy at the edge serves HTTPS and routes like the dev stack ’s gateway; the frontend and backend images and MySQL run behind it.
+The platform brings the scheme: the Compose file, the Caddy configuration, backup scripts and a CLI that saves typing. What runs and how is yours to decide: the image versions, the registry, the domain, the mail server, what sits in front, where backups go. Nothing picks a version for you or updates on its own."><meta itemprop=wordCount content="4859"><meta name=twitter:card content="summary"><meta name=twitter:title content="Deploy"><meta name=twitter:description content="Running INATrace on one server you reach with ssh: a VM in any cloud, Debian or Ubuntu, with Docker. Caddy at the edge serves HTTPS and routes like the dev stack ’s gateway; the frontend and backend images and MySQL run behind it.
+The platform brings the scheme: the Compose file, the Caddy configuration, backup scripts and a CLI that saves typing. What runs and how is yours to decide: the image versions, the registry, the domain, the mail server, what sits in front, where backups go. Nothing picks a version for you or updates on its own."><link rel=preload href=/scss/main.min.b9bf66357f86ae73ce4914e4164660adac408dfdaff19dc22e23fa2655224f0e.css as=style integrity="sha256-ub9mNX+GrnPOSRTkFkZgraxAjf2v8Z3CLiP6JlUiTw4=" crossorigin=anonymous><link href=/scss/main.min.b9bf66357f86ae73ce4914e4164660adac408dfdaff19dc22e23fa2655224f0e.css rel=stylesheet integrity="sha256-ub9mNX+GrnPOSRTkFkZgraxAjf2v8Z3CLiP6JlUiTw4=" crossorigin=anonymous></head><body class=td-page><header><nav class="td-navbar js-navbar-scroll" data-bs-theme=dark><div class="td-navbar-container container-fluid flex-column flex-md-row"><a class=navbar-brand href=/><span class="navbar-brand__logo navbar-logo"><svg viewBox="3 5 92.1 112" role="img" aria-label="AgStack"><path fill="currentColor" d="M49.03062 52.90793c-16.71616.0-32.26917-7.77651-43.801-21.86727L4 29.51194l1.22962-1.49548C16.76145 13.9257 32.31446 6.14919 49.03062 6.14919s32.26918 7.77651 43.801 21.86727l1.22962 1.49548-1.22962 1.49549c-11.49862 14.12399-27.08483 21.9005-43.801 21.9005zm-38.88253-23.396C20.61647 41.54226 34.3749 48.15562 49.03062 48.15562c14.689.0 28.41416-6.61336 38.88253-18.64368-10.46837-12.03032-24.2268-18.64367-38.88253-18.64367S20.61647 17.48162 10.14809 29.51194z"/><path fill="currentColor" d="M49.03062 73.91114c-16.71616.0-32.26917-7.7765-43.801-21.86727L4 50.54839l1.22962-1.49548c11.53183-14.124 27.08484-21.86727 43.801-21.86727s32.26918 7.77651 43.801 21.86727l1.22962 1.49548-1.22962 1.49548C81.333 66.13463 65.74679 73.91114 49.03062 73.91114zM10.14809 50.54839C20.61647 62.57871 34.3749 69.19206 49.03062 69.19206c14.689.0 28.41416-6.61335 38.88253-18.64367-10.46837-12.03032-24.2268-18.64368-38.88253-18.64368C34.3749 31.87148 20.61647 38.48484 10.14809 50.54839z"/><path fill="currentColor" d="M49.03062 94.91435c-16.71616.0-32.26917-7.7765-43.801-21.86727L4 71.5516l1.22962-1.49548c11.53183-14.124 27.08484-21.86727 43.801-21.86727s32.26918 7.7765 43.801 21.86727l1.22962 1.49548-1.22962 1.49548c-11.49862 14.124-27.08483 21.86727-43.801 21.86727zM10.14809 71.5516C20.61647 83.58192 34.3749 90.19528 49.03062 90.19528c14.689.0 28.41416-6.61335 38.88253-18.64368-10.46837-12.03032-24.2268-18.64367-38.88253-18.64367S20.61647 59.48805 10.14809 71.5516z"/><path fill="currentColor" d="M49.03062 115.9508c-16.71616.0-32.26917-7.7765-43.801-21.86727L4 92.55482l1.22962-1.49548c11.53183-14.124 27.08484-21.86727 43.801-21.86727s32.26918 7.7765 43.801 21.86727l1.22962 1.49548L92.83162 94.0503c-11.49862 14.124-27.08483 21.9005-43.801 21.9005zm-38.88253-23.396c10.46838 12.03034 24.22681 18.6437 38.88253 18.6437 14.689.0 28.41416-6.61336 38.88253-18.64368C77.44478 80.5245 63.68635 73.91114 49.03062 73.91114S20.61647 80.52449 10.14809 92.55482z"/></svg></span><span class=navbar-brand__name>AgStack Documentation</span></a><div class="td-navbar__main td-navbar-nav-scroll td-navbar-nav-scroll--indicator" id=main_navbar><div class="scroll-indicator scroll-left"></div><ul class=navbar-nav><li class=nav-item><a class=nav-link href=https://agstack.org target=_blank rel=noopener><i class='fas fa-globe'></i><span>agstack.org</span></a></li><li class=nav-item><a class=nav-link href=https://github.com/agstack target=_blank rel=noopener><i class='fab fa-github'></i><span>GitHub</span></a></li><li class=nav-item><a class=nav-link href=https://discord.gg/k8mAJHxKYj target=_blank rel=noopener><i class='fab fa-discord'></i><span>Discord</span></a></li><li class="nav-item td-navbar__light-dark-menu"><div class="td-light-dark-menu dropdown"><svg class="d-none"><symbol id="check2" viewBox="0 0 16 16"><path d="M13.854 3.646a.5.5.0 010 .708l-7 7a.5.5.0 01-.708.0l-3.5-3.5a.5.5.0 11.708-.708L6.5 10.293l6.646-6.647a.5.5.0 01.708.0z"/></symbol><symbol id="circle-half" viewBox="0 0 16 16"><path d="M8 15A7 7 0 108 1v14zm0 1A8 8 0 118 0a8 8 0 010 16z"/></symbol><symbol id="moon-stars-fill" viewBox="0 0 16 16"><path d="M6 .278a.768.768.0 01.08.858 7.208 7.208.0 00-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527.0 1.04-.055 1.533-.16a.787.787.0 01.81.316.733.733.0 01-.031.893A8.349 8.349.0 018.344 16C3.734 16 0 12.286.0 7.71.0 4.266 2.114 1.312 5.124.06A.752.752.0 016 .278z"/><path d="M10.794 3.148a.217.217.0 01.412.0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217.0 010 .412l-1.162.387A1.734 1.734.0 0011.593 7.69l-.387 1.162a.217.217.0 01-.412.0l-.387-1.162A1.734 1.734.0 009.31 6.593l-1.162-.387a.217.217.0 010-.412l1.162-.387a1.734 1.734.0 001.097-1.097l.387-1.162zM13.863.099a.145.145.0 01.274.0l.258.774c.115.346.386.617.732.732l.774.258a.145.145.0 010 .274l-.774.258a1.156 1.156.0 00-.732.732l-.258.774a.145.145.0 01-.274.0l-.258-.774a1.156 1.156.0 00-.732-.732l-.774-.258a.145.145.0 010-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"/></symbol><symbol id="sun-fill" viewBox="0 0 16 16"><path d="M8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.5.5.0 01.5.5v2a.5.5.0 01-1 0v-2A.5.5.0 018 0zm0 13a.5.5.0 01.5.5v2a.5.5.0 01-1 0v-2A.5.5.0 018 13zm8-5a.5.5.0 01-.5.5h-2a.5.5.0 010-1h2a.5.5.0 01.5.5zM3 8a.5.5.0 01-.5.5h-2a.5.5.0 010-1h2A.5.5.0 013 8zm10.657-5.657a.5.5.0 010 .707l-1.414 1.415a.5.5.0 11-.707-.708l1.414-1.414a.5.5.0 01.707.0zm-9.193 9.193a.5.5.0 010 .707L3.05 13.657a.5.5.0 01-.707-.707l1.414-1.414a.5.5.0 01.707.0zm9.193 2.121a.5.5.0 01-.707.0l-1.414-1.414a.5.5.0 01.707-.707l1.414 1.414a.5.5.0 010 .707zM4.464 4.465a.5.5.0 01-.707.0L2.343 3.05a.5.5.0 11.707-.707l1.414 1.414a.5.5.0 010 .708z"/></symbol></svg>
+<button class="btn btn-link nav-link dropdown-toggle d-flex align-items-center" id=bd-theme type=button aria-expanded=false data-bs-toggle=dropdown title="Toggle theme (Auto)" aria-label="Toggle theme (Auto)">
+<svg class="bi my-1 theme-icon-active"><use href="#circle-half"/></svg>
+<span class=visually-hidden id=bd-theme-text>Toggle theme</span></button><ul class=dropdown-menu aria-labelledby=bd-theme><li><button type=button class="dropdown-item d-flex align-items-center" data-bs-theme-value=light aria-pressed=false>
+<svg class="bi me-2 opacity-50"><use href="#sun-fill"/></svg>
+Light
+<svg class="bi ms-auto d-none"><use href="#check2"/></svg></button></li><li><button type=button class="dropdown-item d-flex align-items-center" data-bs-theme-value=dark aria-pressed=false>
+<svg class="bi me-2 opacity-50"><use href="#moon-stars-fill"/></svg>
+Dark
+<svg class="bi ms-auto d-none"><use href="#check2"/></svg></button></li><li><button type=button class="dropdown-item d-flex align-items-center active" data-bs-theme-value=auto aria-pressed=true>
+<svg class="bi me-2 opacity-50"><use href="#circle-half"/></svg>
+Auto
+<svg class="bi ms-auto d-none"><use href="#check2"/></svg></button></li></ul></div></li></ul><div class="scroll-indicator scroll-right"></div></div><div class="td-navbar__search d-none d-lg-block"></div></div></nav></header><div class="container-fluid td-outer"><div class=td-main data-bs-spy=scroll data-bs-target=.td-toc data-bs-root-margin="0px 0px -10%"><div class="row flex-xl-nowrap"><aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none"><div id=td-sidebar-menu class=td-sidebar__inner><div id=content-mobile><form class="td-sidebar__search d-flex align-items-center"><button class="btn btn-link td-sidebar__toggle" type=button data-bs-toggle=collapse data-bs-target=#td-section-nav aria-controls=td-section-nav aria-expanded=false aria-label="Toggle section navigation"></button></form></div><div id=content-desktop></div><nav class="td-sidebar-nav collapse td-sidebar-nav--search-disabled foldable-nav" id=td-section-nav><ul class="td-sidebar-nav__section pe-md-3 ul-0"><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id=m-inatrace-li><a href=/inatrace/ class="align-left ps-0 td-sidebar-link td-sidebar-link__section tree-root" id=m-inatrace><span>INATrace</span></a><ul class=ul-1><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id=m-inatracefrontend-li><input type=checkbox id=m-inatracefrontend-check>
+<label for=m-inatracefrontend-check><a href=/inatrace/frontend/ class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id=m-inatracefrontend><span>Web frontend</span></a></label><ul class="ul-2 foldable"><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatracefrontendgetting-started-li><input type=checkbox id=m-inatracefrontendgetting-started-check>
+<label for=m-inatracefrontendgetting-started-check><a href=/inatrace/frontend/getting-started/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatracefrontendgetting-started><span>Getting started</span></a></label></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatracefrontenduser-interface-li><input type=checkbox id=m-inatracefrontenduser-interface-check>
+<label for=m-inatracefrontenduser-interface-check><a href=/inatrace/frontend/user-interface/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatracefrontenduser-interface><span>Using INATrace</span></a></label></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatracefrontendproducts-li><input type=checkbox id=m-inatracefrontendproducts-check>
+<label for=m-inatracefrontendproducts-check><a href=/inatrace/frontend/products/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatracefrontendproducts><span>Products</span></a></label></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatracefrontendcompanies-li><input type=checkbox id=m-inatracefrontendcompanies-check>
+<label for=m-inatracefrontendcompanies-check><a href=/inatrace/frontend/companies/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatracefrontendcompanies><span>Company operations</span></a></label></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatracefrontenddashboard-li><input type=checkbox id=m-inatracefrontenddashboard-check>
+<label for=m-inatracefrontenddashboard-check><a href=/inatrace/frontend/dashboard/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatracefrontenddashboard><span>Dashboard</span></a></label></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatracefrontendsettings-li><input type=checkbox id=m-inatracefrontendsettings-check>
+<label for=m-inatracefrontendsettings-check><a href=/inatrace/frontend/settings/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatracefrontendsettings><span>System settings</span></a></label></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatracefrontendbuilding-li><input type=checkbox id=m-inatracefrontendbuilding-check>
+<label for=m-inatracefrontendbuilding-check><a href=/inatrace/frontend/building/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatracefrontendbuilding><span>Building</span></a></label></li></ul></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id=m-inatracebackend-li><input type=checkbox id=m-inatracebackend-check>
+<label for=m-inatracebackend-check><a href=/inatrace/backend/ class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id=m-inatracebackend><span>Backend</span></a></label><ul class="ul-2 foldable"><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatracebackendgetting-started-li><input type=checkbox id=m-inatracebackendgetting-started-check>
+<label for=m-inatracebackendgetting-started-check><a href=/inatrace/backend/getting-started/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatracebackendgetting-started><span>Getting started</span></a></label></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatracebackendconfiguration-li><input type=checkbox id=m-inatracebackendconfiguration-check>
+<label for=m-inatracebackendconfiguration-check><a href=/inatrace/backend/configuration/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatracebackendconfiguration><span>Configuration</span></a></label></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatracebackendapi-li><input type=checkbox id=m-inatracebackendapi-check>
+<label for=m-inatracebackendapi-check><a href=/inatrace/backend/api/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatracebackendapi><span>API</span></a></label></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatracebackenddatabase-li><input type=checkbox id=m-inatracebackenddatabase-check>
+<label for=m-inatracebackenddatabase-check><a href=/inatrace/backend/database/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatracebackenddatabase><span>Database</span></a></label></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatracebackendbuilding-li><input type=checkbox id=m-inatracebackendbuilding-check>
+<label for=m-inatracebackendbuilding-check><a href=/inatrace/backend/building/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatracebackendbuilding><span>Building</span></a></label></li></ul></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id=m-inatracemobile-li><input type=checkbox id=m-inatracemobile-check>
+<label for=m-inatracemobile-check><a href=/inatrace/mobile/ class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id=m-inatracemobile><span>Mobile app</span></a></label><ul class="ul-2 foldable"><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatracemobilegetting-started-li><input type=checkbox id=m-inatracemobilegetting-started-check>
+<label for=m-inatracemobilegetting-started-check><a href=/inatrace/mobile/getting-started/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatracemobilegetting-started><span>Getting started</span></a></label></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatracemobileconfiguration-li><input type=checkbox id=m-inatracemobileconfiguration-check>
+<label for=m-inatracemobileconfiguration-check><a href=/inatrace/mobile/configuration/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatracemobileconfiguration><span>Configuration</span></a></label></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatracemobileoffline-and-sync-li><input type=checkbox id=m-inatracemobileoffline-and-sync-check>
+<label for=m-inatracemobileoffline-and-sync-check><a href=/inatrace/mobile/offline-and-sync/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatracemobileoffline-and-sync><span>Offline work and sync</span></a></label></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatracemobilemultiple-servers-li><input type=checkbox id=m-inatracemobilemultiple-servers-check>
+<label for=m-inatracemobilemultiple-servers-check><a href=/inatrace/mobile/multiple-servers/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatracemobilemultiple-servers><span>Multiple backend servers on Android</span></a></label></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatracemobilebuilding-li><input type=checkbox id=m-inatracemobilebuilding-check>
+<label for=m-inatracemobilebuilding-check><a href=/inatrace/mobile/building/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatracemobilebuilding><span>Building and releasing</span></a></label></li></ul></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id=m-inatraceplatform-li><input type=checkbox id=m-inatraceplatform-check checked>
+<label for=m-inatraceplatform-check><a href=/inatrace/platform/ class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id=m-inatraceplatform><span>Platform</span></a></label><ul class="ul-2 foldable"><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatraceplatformgetting-started-li><input type=checkbox id=m-inatraceplatformgetting-started-check>
+<label for=m-inatraceplatformgetting-started-check><a href=/inatrace/platform/getting-started/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatraceplatformgetting-started><span>Getting started</span></a></label></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatraceplatformdev-stack-li><input type=checkbox id=m-inatraceplatformdev-stack-check>
+<label for=m-inatraceplatformdev-stack-check><a href=/inatrace/platform/dev-stack/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatraceplatformdev-stack><span>Dev stack</span></a></label></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatraceplatformdev-container-li><input type=checkbox id=m-inatraceplatformdev-container-check>
+<label for=m-inatraceplatformdev-container-check><a href=/inatrace/platform/dev-container/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatraceplatformdev-container><span>Dev container</span></a></label></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatraceplatformconfiguration-li><input type=checkbox id=m-inatraceplatformconfiguration-check>
+<label for=m-inatraceplatformconfiguration-check><a href=/inatrace/platform/configuration/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatraceplatformconfiguration><span>Configuration</span></a></label></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child active-path" id=m-inatraceplatformdeploy-li><input type=checkbox id=m-inatraceplatformdeploy-check checked>
+<label for=m-inatraceplatformdeploy-check><a href=/inatrace/platform/deploy/ class="align-left ps-0 active td-sidebar-link td-sidebar-link__page" id=m-inatraceplatformdeploy><span class=td-sidebar-nav-active-item>Deploy</span></a></label></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatraceplatformdeploy-example-gcp-cloudflare-li><input type=checkbox id=m-inatraceplatformdeploy-example-gcp-cloudflare-check>
+<label for=m-inatraceplatformdeploy-example-gcp-cloudflare-check><a href=/inatrace/platform/deploy-example-gcp-cloudflare/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatraceplatformdeploy-example-gcp-cloudflare><span>Example: Google Cloud behind Cloudflare</span></a></label></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatraceplatformsmoke-tests-li><input type=checkbox id=m-inatraceplatformsmoke-tests-check>
+<label for=m-inatraceplatformsmoke-tests-check><a href=/inatrace/platform/smoke-tests/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatraceplatformsmoke-tests><span>Smoke tests</span></a></label></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatraceplatformbackup-restore-tests-li><input type=checkbox id=m-inatraceplatformbackup-restore-tests-check>
+<label for=m-inatraceplatformbackup-restore-tests-check><a href=/inatrace/platform/backup-restore-tests/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatraceplatformbackup-restore-tests><span>Backup and restore integrity tests</span></a></label></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatraceplatformcli-li><input type=checkbox id=m-inatraceplatformcli-check>
+<label for=m-inatraceplatformcli-check><a href=/inatrace/platform/cli/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatraceplatformcli><span>CLI</span></a></label></li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id=m-inatraceplatformpremises-li><input type=checkbox id=m-inatraceplatformpremises-check>
+<label for=m-inatraceplatformpremises-check><a href=/inatrace/platform/premises/ class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id=m-inatraceplatformpremises><span>Premises</span></a></label></li></ul></li></ul></li></ul></nav></div></aside><aside class=td-sidebar-toc><div class="td-page-meta ms-2 pb-1 pt-2 mb-0"><a href=https://github.com/agstack/inatrace-platform/tree/main/docs/deploy.md class="td-page-meta--view td-page-meta__view" target=_blank rel=noopener><i class="fa-solid fa-file-lines"></i> View page source</a>
+<a href=https://github.com/agstack/inatrace-platform/edit/main/docs/deploy.md class="td-page-meta--edit td-page-meta__edit" target=_blank rel=noopener><i class="fa-solid fa-pen-to-square"></i> Edit this page</a>
+<a href="https://github.com/agstack/inatrace-platform/new/main/docs?filename=change-me.md&amp;value=---%0Atitle%3A+%22Long+Page+Title%22%0AlinkTitle%3A+%22Short+Nav+Title%22%0Aweight%3A+100%0Adescription%3A+%3E-%0A+++++Page+description+for+heading+and+indexes.%0A---%0A%0A%23%23+Heading%0A%0AEdit+this+template+to+create+your+new+page.%0A%0A%2A+Give+it+a+good+name%2C+ending+in+%60.md%60+-+e.g.+%60get-started.md%60%0A%2A+Edit+the+%22front+matter%22+section+at+the+top+of+the+page+%28weight+controls+how+its+ordered+amongst+other+pages+in+the+same+directory%3B+lowest+number+first%29.%0A%2A+Add+a+good+commit+message+at+the+bottom+of+the+page+%28%3C80+characters%3B+use+the+extended+description+field+for+more+detail%29.%0A%2A+Create+a+new+branch+so+you+can+preview+your+new+file+and+request+a+review+via+Pull+Request.%0A" class="td-page-meta--child td-page-meta__child" target=_blank rel=noopener><i class="fa-solid fa-pen-to-square"></i> Create child page</a>
+<a href="https://github.com/agstack/inatrace-platform/issues/new?title=Deploy" class="td-page-meta--issue td-page-meta__issue" target=_blank rel=noopener><i class="fa-solid fa-list-check"></i> Create documentation issue</a></div><div class=td-toc data-proofer-ignore><div class=td-toc-title><span class=td-toc-title__text>On this page</span>
+<a class=td-toc-title__link title="Top of page" href=#></a></div><nav id=TableOfContents><ul><li><a href=#what-you-need>What you need</a></li><li><a href=#try-it-on-a-local-vm>Try it on a local VM</a></li><li><a href=#the-server>The server</a></li><li><a href=#create-an-instance>Create an instance</a></li><li><a href=#start-it>Start it</a><ul><li><a href=#database-engine>Database engine</a></li><li><a href=#the-first-admin>The first admin</a></li></ul></li><li><a href=#change-or-update>Change or update</a><ul><li><a href=#when-more-than-one-person-deploys-it>When more than one person deploys it</a></li></ul></li><li><a href=#monitoring>Monitoring</a></li><li><a href=#stop-it>Stop it</a></li><li><a href=#destroy-it>Destroy it</a></li><li><a href=#backups>Backups</a></li><li><a href=#the-clients-address>The client&rsquo;s address</a><ul><li><a href=#behind-a-cdn>Behind a CDN</a></li><li><a href=#behind-a-load-balancer>Behind a load balancer</a></li></ul></li><li><a href=#for-scripts-and-agents>For scripts and agents</a></li><li><a href=#by-hand>By hand</a></li><li><a href=#on-the-server>On the server</a></li><li><a href=#troubleshooting>Troubleshooting</a></li></ul></nav></div></aside><main class="col-12 col-md-9 col-xl-8 ps-md-5" role=main><nav aria-label=breadcrumb class=td-breadcrumbs><ol class=td-breadcrumbs__list><li class=td-breadcrumbs__item><a href=/inatrace/>INATrace</a></li><li class=td-breadcrumbs__item><a href=/inatrace/platform/>Platform</a></li><li class=td-breadcrumbs__item aria-current=page>Deploy</li></ol></nav><div class=td-content><h1>Deploy</h1><header class=article-meta></header><div class="agstack-imported d-flex align-items-start gap-2 mb-4" role=note><i class="fa-solid fa-code-branch mt-1" aria-hidden=true></i><div>Imported from
+<a href=https://github.com/agstack/inatrace-platform target=_blank rel=noopener><code>agstack/inatrace-platform</code></a>
+&#183;
+<a href=https://github.com/agstack/inatrace-platform/blob/main/docs/deploy.md target=_blank rel=noopener><code>docs/deploy.md</code></a><br><small class=text-body-secondary>Edits belong in that repository, not in <code>agstack/docs</code>.
+Licensed under
+<a href=https://github.com/agstack/inatrace-platform/blob/main/LICENSE target=_blank rel=noopener>Apache-2.0</a>,
+not this site's <span class=text-nowrap>CC BY-SA 4.0</span>.</small></div></div><p>Running INATrace on one server you reach with ssh: a VM in any cloud, Debian or Ubuntu, with
+Docker. Caddy at the edge serves HTTPS and routes like the <a href=/inatrace/platform/dev-stack/>dev stack</a>
+&rsquo;s gateway;
+the frontend and backend images and MySQL run behind it.</p><p>The platform brings the scheme: the Compose file, the Caddy configuration, backup scripts and a
+CLI that saves typing. What runs and how is yours to decide: the image versions, the registry,
+the domain, the mail server, what sits in front, where backups go. Nothing picks a version for
+you or updates on its own.</p><pre class=mermaid>flowchart LR
+    browser([Browser]) --&gt;|&#34;HTTPS :443&#34;| front[&#34;CDN or load balancer&lt;br/&gt;(optional)&#34;]
+    front --&gt; caddy
+    browser -.-&gt;|&#34;or straight&#34;| caddy[Caddy&lt;br/&gt;certificate, client address]
+    caddy --&gt;|&#34;/api&#34;| backend[backend]
+    caddy --&gt;|everything else| frontend[frontend]
+    backend --&gt; mysql[(MySQL)]
+    backend --&gt; storage[(uploads)]</pre><p>Each server is an <strong>instance</strong>: a directory on your machine, <code>deploy/instances/&lt;name>/</code>
+(git-ignored), with its <code>.env</code>, every setting including the passwords, and
+<code>backend.local.properties</code>, your additions to the backend&rsquo;s configuration. <code>inatrace deploy up</code>
+syncs <a href=https://github.com/agstack/inatrace-platform/blob/main/deploy/server><code>deploy/server/</code></a>
+and the instance&rsquo;s files to <code>~/inatrace</code> on the
+server, with rsync, and runs Compose there. Everything the CLI does over ssh is a plain command
+you can run <a href=#by-hand>by hand</a>
+. Several machines can deploy the same server: <code>up</code> notices when
+someone else changed it (<a href=#when-more-than-one-person-deploys-it>more</a>
+). For one deploy from start to end, see the <a href=/inatrace/platform/deploy-example-gcp-cloudflare/>example on Google
+Cloud behind Cloudflare</a>
+.</p><h2 id=what-you-need>What you need</h2><ul><li><strong>A server</strong> (or, to try it, <a href=#try-it-on-a-local-vm>a local VM</a>
+): Debian or Ubuntu (tested on
+Debian 13, Ubuntu 24.04 and 26.04), 2 CPUs and 4 GB of memory at least (INATrace uses about 1 GB), with<ul><li>a user you log in as with an ssh key, who can use <code>sudo</code></li><li>ports 22, 80 and 443 open (in the cloud&rsquo;s firewall or security group); 80 only serves the
+Let&rsquo;s Encrypt challenge and redirects to 443</li></ul></li><li><strong>A domain</strong>, optional: a DNS record pointing at the server, or at your CDN. Without one,
+people use the server&rsquo;s IP address and the certificate is self-signed (browsers warn).</li><li><strong>Your machine</strong>: the platform set up as in <a href=/inatrace/platform/getting-started/>Getting started</a>
+(the
+<code>inatrace</code> CLI, which needs <a href=https://docs.astral.sh/uv/>uv</a>
+), <code>ssh</code> and <code>rsync</code> (the dev
+container has them).</li><li><strong>ssh to the server, set up</strong>: <code>ssh &lt;destination></code> logs in without asking anything (key in your
+agent, host key accepted once).</li><li><strong>The images</strong>: a backend and a frontend version that exist in the registry you choose
+(default <code>ghcr.io/agstack/inatrace-backend</code> and <code>-frontend</code>).</li></ul><p>The CLI hands the destination to <code>ssh</code> as is, so whatever is not <code>user@host</code> (a port other than
+22, a key, a jump host) goes in your <code>~/.ssh/config</code>, and the instance names the <code>Host</code>:</p><pre tabindex=0><code>Host inatrace-prod
+    HostName 203.0.113.10
+    Port 2222
+    User admin
+</code></pre><p>In the dev container, <code>~/.ssh/config</code> is the container&rsquo;s own (it persists with its home) and
+the keys come from your host&rsquo;s agent, so leave <code>IdentityFile</code> out.</p><h2 id=try-it-on-a-local-vm>Try it on a local VM</h2><p>No server yet, or one to try a change on first: <code>inatrace vm</code> makes a VM on your machine that
+takes a deploy as a fresh cloud server would, from a distribution&rsquo;s cloud image:</p><pre tabindex=0><code>inatrace vm create demo        # Ubuntu 26.04, 4 GB, 2 CPUs (--distro debian-13 or rocky-10)
+inatrace deploy init demo      # its public address: 127.0.0.1
+inatrace deploy up demo        # the site: https://127.0.0.1:10443
+</code></pre><p><code>create</code> first checks this machine: x86_64 with KVM usable by you, QEMU (<code>qemu-system-x86_64</code>,
+<code>qemu-img</code>), <code>cloud-localds</code>, <code>curl</code>, <code>ssh</code>, and a key in your ssh agent. What is missing it
+lists with the package that brings it, and installs nothing (the dev container has them all).
+Then it shows what it will do and, once you confirm, downloads the image (once, into
+<code>~/.cache/inatrace/images</code>), makes a disk on top of it in <code>~/.local/share/inatrace/vms/&lt;name></code>,
+gives the image&rsquo;s user (<code>ubuntu</code>, <code>debian</code>, <code>rocky</code>) your agent&rsquo;s keys and <code>sudo</code> through
+cloud-init, and starts it with its ports on 127.0.0.1: ssh from 2022, HTTP from 10080, HTTPS from
+10443 (the next VM takes the next ones; <code>--ssh-port</code> and the like choose them). It adds <code>Host &lt;name></code> to <code>~/.ssh/config</code>, with the VM&rsquo;s host key in its own file, accepted on first contact,
+so the name is the ssh destination <code>deploy init</code> asks for; and waits until it lets ssh in.</p><p>Without a domain, the certificate is self-signed, for 127.0.0.1: the browser warns once. The
+site&rsquo;s address for the CLI is <code>https://127.0.0.1</code>; from your machine it is reached through the
+forwarded port, so <code>deploy smoke demo --url https://127.0.0.1:10443</code>.</p><p><code>inatrace vm list</code> shows them, running or not, with their ports; <code>vm stop &lt;name></code> powers one off
+and <code>vm start &lt;name></code> starts it again, disk as it was; <code>vm destroy &lt;name></code> removes it, its disk
+and its <code>Host</code> (the image stays, for the next one). Each takes <code>--json</code>; <code>create</code> and <code>destroy</code>,
+<code>--dry-run</code>.</p><h2 id=the-server>The server</h2><p>It needs Docker Engine with its Compose plugin, from Docker&rsquo;s repository (the distribution&rsquo;s
+own packages are often too old, or Podman), your user able to run it, rsync, which copies the
+files there, and cron, which runs the scheduled backup. <code>inatrace deploy init</code> checks, and
+where a profile fits the distribution offers to install them; later, <code>inatrace deploy prepare &lt;name></code> does the same. Either runs the profile&rsquo;s script there, with <code>sudo</code> (it may ask your
+password), and logs in again so the <code>docker</code> group applies:</p><table><thead><tr><th>Distributions</th><th>Profile</th></tr></thead><tbody><tr><td>Debian, Ubuntu and their derivatives</td><td><a href=https://github.com/agstack/inatrace-platform/blob/main/deploy/prereqs/debian.sh><code>deploy/prereqs/debian.sh</code></a></td></tr><tr><td>Red Hat Enterprise Linux, Rocky Linux, AlmaLinux, CentOS Stream</td><td><a href=https://github.com/agstack/inatrace-platform/blob/main/deploy/prereqs/rhel.sh><code>deploy/prereqs/rhel.sh</code></a></td></tr></tbody></table><p>By hand, the same script:</p><pre tabindex=0><code>scp deploy/prereqs/debian.sh &lt;server&gt;: &amp;&amp; ssh -t &lt;server&gt; sh debian.sh
+</code></pre><p>then log out and in again, and <code>docker info</code> works without <code>sudo</code>. Other distributions:
+<a href=https://docs.docker.com/engine/install/>Docker&rsquo;s install guide</a>
+, plus rsync and cron.</p><p>On the RHEL family, SELinux stays as it is (enforcing, usually): Docker Engine runs containers
+without SELinux labels unless told to, so the mounted files need none. With firewalld running,
+the profile opens HTTP and HTTPS in it. Minimal and cloud images of RHEL 10 and its rebuilds
+lack <code>kernel-modules-extra</code>, whose <code>xt_addrtype</code> Docker&rsquo;s network rules need: the profile
+installs it for the running kernel. If that version has left the repositories, it says so:
+update, reboot into the new kernel, and <code>prepare</code> again. Tested on Rocky Linux 10.2, SELinux
+enforcing, through a reboot.</p><p>Being in the <code>docker</code> group is as good as root on that server: give ssh access to it only to
+whom you would give root.</p><h2 id=create-an-instance>Create an instance</h2><p>On your machine, in the platform:</p><pre tabindex=0><code>inatrace deploy init &lt;name&gt;
+</code></pre><p>The name is yours (<code>prod</code>, <code>demo</code>&mldr;). It asks everything first, with a default where one can
+be found (Enter keeps it), and meanwhile only looks: it logs in, checks the system, Docker and
+rsync, and finds the public address. Then it shows a summary of the answers and of what it will
+do, and changes nothing until you confirm:</p><table><thead><tr><th>Question</th><th>Notes</th></tr></thead><tbody><tr><td>ssh destination</td><td><code>user@host</code>, or a <code>Host</code> from <code>~/.ssh/config</code> (with a port other than 22, the only way). Without Docker, rsync or cron there, it offers to install them once you confirm.</td></tr><tr><td>Domain</td><td>Empty: by IP address, with a self-signed certificate.</td></tr><tr><td>Public IP address</td><td>Without a domain. The default is what the server sees as its address on the internet (<code>curl -4 ifconfig.me</code> there).</td></tr><tr><td>What sits in front</td><td><code>direct</code>, <code>cdn</code> or <code>lb</code>: see <a href=#the-clients-address>The client&rsquo;s address</a>
+.</td></tr><tr><td>Which CDN, its header</td><td>With <code>cdn</code>: the header with the client&rsquo;s address, filled in for Cloudflare, CloudFront, Fastly and Akamai.</td></tr><tr><td>Secret header</td><td>With <code>cdn</code> (recommended) or <code>lb</code> (if it can add a header): a random secret it must send.</td></tr><tr><td>Swagger UI</td><td>Closed unless you open it.</td></tr><tr><td>Images and versions</td><td>The registry defaults to <code>ghcr.io/agstack</code>; versions have no default.</td></tr><tr><td>E-mail</td><td>SMTP host, port (587: STARTTLS, 465: SSL), username, password, sender. Without it nothing is sent, and an admin activates new users.</td></tr></tbody></table><p>For versions it lists the image&rsquo;s newest tags in its registry (public images; five at a time,
+<code>m</code> for more): pick a number or type any tag.</p><p>Every answer can be a flag instead (<code>inatrace deploy init --help</code>); with all of them and
+<code>--auto-approve</code> (which approves the summary, and nothing else), nothing is asked, for scripts
+and CI:</p><pre tabindex=0><code>INATRACE_DEPLOY_MAIL_PASSWORD=... inatrace deploy init prod --auto-approve \
+  --ssh admin@203.0.113.10 --install --domain inatrace.example.org --front direct --no-swagger \
+  --backend-image ghcr.io/agstack/inatrace-backend --backend-version 2.40.3 \
+  --frontend-image ghcr.io/agstack/inatrace-frontend --frontend-version 2.34.0 \
+  --mail --mail-host smtp.example.org --mail-port 587 --mail-username inatrace \
+  --mail-from inatrace@example.org
+</code></pre><p>The database passwords and the token signing key are generated. Once you confirm, it saves
+<code>deploy/instances/&lt;name>/.env</code> (<strong>keep a copy of it somewhere safe</strong>, the passwords are in it)
+and installs Docker, rsync and cron if you asked.
+Every setting is described in <a href=https://github.com/agstack/inatrace-platform/blob/main/deploy/.env.example><code>deploy/.env.example</code></a>
+; the ones the
+wizard does not ask for (maps, backups) you set by editing the file. Running <code>init</code> again on the
+same name changes the answers, keeping the secrets; the summary marks what changed.</p><h2 id=start-it>Start it</h2><pre tabindex=0><code>inatrace deploy up &lt;name&gt;
+</code></pre><p>It copies the files to <code>~/inatrace</code> on the server, pulls the images and starts the containers
+one at a time (MySQL, the backend, the frontend, Caddy, then the <a href=#monitoring>monitoring</a>
+if
+on), each once its health check passes, then checks that the site answers. With a domain, Caddy
+gets the certificate from Let&rsquo;s Encrypt as it starts, in a few seconds, and renews it a month
+before it ends; the DNS record must already point at the server (or the CDN), and ports 80 and
+443 must be open. It keeps it in a volume (<code>inatrace_caddy-data</code>): recreating Caddy reuses it.
+Let&rsquo;s Encrypt allows 5 certificates alike a week: for tests that obtain them again and again,
+<code>INATRACE_TLS=acme-staging</code> uses its staging instead, with far higher limits and a CA no browser
+trusts; back to <code>acme</code>, the production certificate kept in the volume is used again.</p><h3 id=database-engine>Database engine</h3><p>MySQL remains the default. For a new PostgreSQL installation, select it with
+<code>inatrace deploy init &lt;name> --database postgresql</code> or set
+<code>INATRACE_DATABASE=postgresql</code> in the instance&rsquo;s <code>.env</code> before its first
+deployment. PostgreSQL deployments use <code>postgis/postgis:18-3.7</code>, with the
+database volume mounted at <code>/var/lib/postgresql</code>. Use a backend image that includes the PostgreSQL JDBC driver,
+PostgreSQL dialect and migrations (the backend source at <code>v3.0.0-rc.2</code> includes
+them). The PostgreSQL role created by the deployment must be able to create the
+<code>unaccent</code> extension; the provided PostgreSQL container creates that role as a
+superuser. PostGIS is initialized by the image on a new database.</p><p>Changing an existing instance&rsquo;s engine is not a migration and <code>deploy up</code>
+refuses the change. Moving data between database engines is not supported.
+The existing PostgreSQL volume must use major version 18; upgrading a version 17
+volume requires a separate migration and is not performed by <code>deploy up</code>.
+Backups made by the platform include the database engine in the SQL archive;
+restore rejects a backup for another engine before stopping the backend.
+Backups made before engine selection are treated as MySQL backups.</p><h3 id=the-first-admin>The first admin</h3><p>New users register on the site, then an admin activates them; and a user who belongs to no
+company cannot get past the login (the frontend asks to pick one). The first admin has nobody to
+activate them, and a new installation has no company. One command makes them:</p><pre tabindex=0><code>inatrace deploy admin &lt;name&gt; you@example.org --company &#34;Your organization&#34; --create
+</code></pre><p><code>--create</code> registers the user as the site&rsquo;s form would (from the Caddy container over the
+Compose network, so no DNS or
+CDN in the way), asking the password twice, hidden; <code>INATRACE_DEPLOY_ADMIN_PASSWORD</code> gives it
+instead, and <code>--generate-password</code> makes one up and shows it once. Then the user becomes an
+active system admin, with a first company they administer. It changes the database directly,
+and is safe to repeat: a registered user keeps their password, an existing company or link is
+kept. <code>--dry-run</code> shows what it would do.</p><p>Without <code>--create</code>, the user registers on the site first, at <code>https://&lt;site>/en/register</code> (the
+login page has no link to it), confirming the address with e-mail on. Then log in; more users
+and companies are made from the site.</p><h2 id=change-or-update>Change or update</h2><p>Edit <code>deploy/instances/&lt;name>/.env</code> (or run <code>init</code> again), then <code>inatrace deploy up &lt;name></code>.
+<code>inatrace deploy up &lt;name> --dry-run</code> first shows what it would do, changing nothing: the files
+it would add, change or remove on the server, the images it would pull (those not there yet,
+each checked in its registry: a version that does not exist is flagged before <code>up</code> fails on it),
+and what Compose would create, recreate or remove (Compose&rsquo;s own dry run; a service whose new
+image is not there yet is recreated once pulled). Every command that changes something takes
+<code>--dry-run</code> (<code>-n</code>).</p><p>An update is the same: set the new <code>INATRACE_BACKEND_VERSION</code> or <code>INATRACE_FRONTEND_VERSION</code>,
+then <code>up</code>. When it already runs and the backend or the database is about to change (a new
+version, a changed setting of theirs), it backs up first; <code>--backup</code> always does, <code>--no-backup</code>
+never. So going back is setting the old version and restoring that backup: the backend migrates
+the database forward only, so an older backend may not run on a database a newer one touched.</p><p>The files in <code>deploy/server/</code> follow the platform&rsquo;s version: after updating your checkout of the
+platform, <code>up</code> sends the new ones. <code>.env</code> and <code>backend.local.properties</code> are yours, and only
+change when you change them.</p><h3 id=when-more-than-one-person-deploys-it>When more than one person deploys it</h3><p>The instance lives on each machine that deploys it, so two copies can drift apart: someone
+updates the server from theirs, and an <code>up</code> from yours would put the old settings back. <code>up</code>
+leaves a record on the server, <code>~/inatrace/.deployed</code> (who, when, from which platform commit,
+and a fingerprint of the instance&rsquo;s files there), and keeps the same record in the instance
+(<code>deploy/instances/&lt;name>/.deployed</code>): the server&rsquo;s settings as this machine last saw them.
+Before sending anything, and also with <code>--dry-run</code>, it compares them, and it stops when:</p><ul><li>the server&rsquo;s settings differ from yours and also from what this machine last saw: someone
+else changed them, with an <code>up</code> or by hand. It says which files and which keys differ (only
+their names: the values are secrets);</li><li>the server was deployed from a platform commit this checkout does not have, newer or on
+another branch: <code>up</code> would put older or other <code>deploy/server/</code> files there. Update your
+checkout first.</li></ul><p>What you change here passes: the server still has what this machine last saw.
+<code>inatrace deploy pull &lt;name></code> brings the server&rsquo;s settings here (<code>.env</code>,
+<code>backend.local.properties</code>, the instance&rsquo;s other files), once confirmed (<code>--auto-approve</code>), after
+showing which keys change (<code>--dry-run</code> only shows them); then <code>up</code> from here sends them back
+unchanged. <code>up --overwrite</code> sends yours anyway. A server deployed before this record existed has
+none: the first <code>up</code> from a machine with different settings stops too, and <code>pull</code> (or
+<code>--overwrite</code>) settles it.</p><p>A changed <code>Caddyfile</code> or <code>backend.properties</code> (or <code>backend.local.properties</code>) does not change
+the container&rsquo;s configuration, so Compose would not recreate it: <code>up</code> restarts Caddy or the
+backend then.</p><p><code>up</code> makes <code>~/inatrace</code> match: a file there that is neither in <code>deploy/server/</code> nor in the
+instance is removed (<code>backups/</code> stays). Your own files go in the instance directory, and travel
+with it; one with the name of a <code>deploy/server/</code> file replaces it. For instance a
+<code>compose.override.yaml</code>, which Compose merges into <code>compose.yaml</code>:</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-yaml data-lang=yaml><span class=line><span class=cl><span class=nt>services</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>backend</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>environment</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>JAVA_TOOL_OPTIONS</span><span class=p>:</span><span class=w> </span>-<span class=l>Xmx1g</span><span class=w>
+</span></span></span></code></pre></div><p><code>deploy status &lt;name></code> shows whether the site answers and the server&rsquo;s own certificate (who
+issued it, how many days it has left: in yellow under 14, when renewing must have failed, in red
+under 7 or untrusted, which also fails the exit code), the server (load, memory, disk), each
+container (state, image, CPU, memory, uptime) and the backups (the newest, how many, the
+schedule; in yellow when the scheduled one is late, which fails the exit code too); <code>-w</code>
+redraws it full screen every two seconds (<code>-w 10</code>: every ten) until Ctrl+C, and its exit code
+says whether all is well.
+<code>deploy logs &lt;name> [service] [-f]</code> shows the containers&rsquo; logs (<code>caddy</code>, <code>frontend</code>, <code>backend</code>,
+<code>mysql</code>). <code>deploy smoke &lt;name></code> runs the <a href=/inatrace/platform/smoke-tests/#against-a-deployment>smoke tests</a>
+that
+only read against it: the site and the API from outside, the images, the database and the logs
+over ssh.</p><h2 id=monitoring>Monitoring</h2><pre tabindex=0><code>inatrace deploy dashboard &lt;name&gt;            # http://localhost:8090, until Ctrl+C
+inatrace deploy dashboard &lt;name&gt; -p 9000    # on another local port
+</code></pre><p>With <code>INATRACE_MONITORING=on</code> (asked by <code>init</code>, on by default for a new instance), <code>up</code> also runs
+<a href=https://github.com/henrygd/beszel>Beszel</a>
+: a dashboard of the server (CPU, memory, disk,
+network, load) and of each container (CPU, memory, network, health), with their history, in
+about 20 MB. Its hub listens on the server&rsquo;s <code>127.0.0.1:8090</code> only, never published:
+<code>deploy dashboard</code> forwards a port on your machine to it through ssh, and you open it in your
+browser, already logged in (whoever reaches it has ssh to the server anyway). In the dev
+container, have the IDE forward that port to your machine too.</p><p><code>up</code> sets it up alone: the hub&rsquo;s user (its password generated in <code>.env</code>), the agent&rsquo;s key (the
+hub&rsquo;s, read through its API and kept in <code>.env</code>), the server added to the hub. Turned off, <code>up</code>
+removes its containers; its history stays, in the <code>inatrace_beszel-data</code> volume. The history
+goes back 30 days, ever coarser (each minute for the last hour, &mldr;, every 8 hours for the last
+30 days): Beszel removes the rest itself, a few MB in all, and the periods are not configurable. The dashboard
+has alerts too (CPU, memory, disk, the server down&mldr;), set up in it: Beszel&rsquo;s settings take an
+SMTP server or other notification services.</p><p>Its agent reads Docker&rsquo;s socket, read only, to see the containers: Docker&rsquo;s API is as good as
+root on the server, which is why the monitoring can be turned off. Its containers run like the
+others (uid 10003, no capabilities, no new privileges); the agent is in the server&rsquo;s <code>docker</code>
+group, whose id <code>up</code> reads there (<code>INATRACE_DOCKER_GID</code>).</p><h2 id=stop-it>Stop it</h2><pre tabindex=0><code>inatrace deploy down &lt;name&gt;
+</code></pre><p>It stops and removes the containers, one at a time, so the site goes offline. The database data,
+the uploads, the certificates and the backups stay on the server (Docker volumes and
+<code>~/inatrace</code>), and <code>inatrace deploy up &lt;name></code> starts it again as it was. Erasing them is by
+hand, on the server.</p><h2 id=destroy-it>Destroy it</h2><pre tabindex=0><code>inatrace deploy destroy &lt;name&gt;        # asks you to type the name
+inatrace deploy destroy &lt;name&gt; -n     # what would go
+</code></pre><p>It undoes what <code>up</code> did on the server: the containers, the volumes (the database, the uploads,
+the certificates, the monitoring&rsquo;s history), the images, <code>~/inatrace</code> with the backups in it,
+and the scheduled backup&rsquo;s line in the crontab. First it backs up, and copies here every backup
+of the server not here yet (<code>--no-backup</code> skips both), so nothing is lost: they stay in
+<code>deploy/instances/&lt;name>/backups/</code>, with the instance&rsquo;s <code>.env</code>. What <code>prepare</code> installed stays
+(Docker, rsync, cron), and so does whatever lies outside the CLI&rsquo;s reach: the server itself,
+its DNS record, a CDN&rsquo;s rules. Typing the name confirms it; <code>--auto-approve</code> skips that.</p><p>To bring it back, on the same server or another (change <code>INATRACE_SSH</code>): <code>init</code> sees the backups
+here and asks which one to restore, and <code>up</code> takes it:</p><pre tabindex=0><code>inatrace deploy up &lt;name&gt; --restore newest    # or a time from backup list
+</code></pre><p>It starts everything, sends that backup to the server when it is only here, and restores it.</p><h2 id=backups>Backups</h2><pre tabindex=0><code>inatrace deploy backup list &lt;name&gt;                  # on the server and here, and when the next ones come
+inatrace deploy backup create &lt;name&gt;                # one now
+inatrace deploy backup download &lt;name&gt; [&lt;time&gt;...]  # copy them here (without times: those not here yet)
+inatrace deploy backup restore &lt;name&gt; &lt;time&gt;        # put one back, from the server or from here
+inatrace deploy backup delete &lt;name&gt; &lt;time&gt;...      # delete some, once confirmed (--local: the copies here)
+</code></pre><p>A backup is a dump of the database and an archive of the uploads, in <code>~/inatrace/backups</code> on
+the server, named by time (UTC). One runs on its own every day at midnight, the server&rsquo;s time
+(<code>INATRACE_BACKUP_SCHEDULE</code>: a cron expression, such as <code>0 3 * * *</code> for 3 in the morning, or
+<code>off</code>), from the deploying user&rsquo;s crontab, which <code>up</code> keeps (<code>crontab -l</code> shows it; its output
+goes to <code>backups/scheduled.log</code>; with the containers down it skips). Each new one removes those
+older than 7 days (<code>INATRACE_BACKUP_DAYS</code>): by age, not by count, so a burst of backups (several
+<code>up</code>s in a row) never pushes an older one out early. <code>up</code> also makes one before changing the
+backend or the database, and <code>status</code> shows the newest and the schedule, in yellow when the
+scheduled one is late (none for longer than the schedule&rsquo;s period and an hour, once the database
+is older than that), which also fails its exit code.</p><p>They stay on the server, so they do not survive losing it: <code>download</code> copies them to your
+machine, into <code>deploy/instances/&lt;name>/backups/</code> (git-ignored with the instance, readable by
+you alone: a dump holds every password hash), where they stay until you delete them; <code>up</code> never
+sends them back. <code>list</code> shows where each one is, and <code>restore</code> takes one that is only here: it
+sends it to the server first, with rsync. Keeping copies elsewhere too is up to you (your
+cloud&rsquo;s disk snapshots, a cron job with <code>rclone</code>&mldr;). Restoring replaces the
+database and the uploads, stopping the backend meanwhile and waiting until it is healthy again;
+it backs up the current state first (<code>--no-backup</code> skips it), so a restore can be undone with
+another. <code>delete</code> shows what it would remove and how many are left, and asks first
+(<code>--auto-approve</code> skips that, <code>-n</code> only shows); it never removes the last one left without
+<code>--force</code>.</p><p>A backup is restorable when nothing writes while it runs: the database dump and the uploads
+archive are taken one after the other, so a write that lands between them can leave a row
+without its bytes. <code>backup.sh</code> checks every phase and publishes nothing unless both files are
+complete and readable, so a failed dump or archive leaves the previous backups alone;
+<code>restore.sh</code> validates both archives and the database engine before stopping the backend,
+extracts the uploads beside the live ones before replacing them, and on a later failure names
+the phase and leaves the backend stopped instead of claiming a restore that did not finish.
+The exact checks, the failure cases and the disposable stacks they run on (MySQL and
+PostgreSQL) are in <a href=/inatrace/platform/backup-restore-tests/>Backup and restore integrity tests</a>
+.</p><h2 id=the-clients-address>The client&rsquo;s address</h2><p>The backend records who made each request (its request log, and errors), taking the first
+address in <code>X-Forwarded-For</code>. That header is whatever the client sent, unless the edge replaces
+it, so Caddy always replaces it with the one address it settled on. How it settles on it depends
+on what sits in front of the server (<code>INATRACE_FRONT</code>):</p><table><thead><tr><th>In front</th><th>The client&rsquo;s address</th><th>Can it be forged?</th></tr></thead><tbody><tr><td><code>direct</code>: nothing, DNS points at the server</td><td>The connection&rsquo;s; any <code>X-Forwarded-For</code> is ignored</td><td>No</td></tr><tr><td><code>cdn</code> with the secret header</td><td>The CDN&rsquo;s header (<code>INATRACE_CDN_IP_HEADER</code>); requests without the secret get <code>403</code></td><td>No: only your CDN knows the secret</td></tr><tr><td><code>cdn</code> without it</td><td>The CDN&rsquo;s header, from anyone</td><td>Yes, by whoever reaches the server&rsquo;s IP around the CDN, unless a firewall stops them (below)</td></tr><tr><td><code>lb</code>: a load balancer on the cloud&rsquo;s private network</td><td><code>X-Forwarded-For</code> read from the right, skipping private addresses</td><td>No: what the client wrote stays on the left</td></tr></tbody></table><p>We trust what the CDN or load balancer reports: they are yours, and they set these headers
+themselves.</p><h3 id=behind-a-cdn>Behind a CDN</h3><p>The connection from the CDN to the server is HTTPS too, with the server&rsquo;s Let&rsquo;s Encrypt
+certificate: the challenge goes through the CDN. A CDN ends the TLS itself, so of Let&rsquo;s
+Encrypt&rsquo;s two challenges only the one on port 80 (HTTP-01) gets through: Caddy tries the other
+first (TLS-ALPN-01, on 443), sees it fail, and uses that one, for the first certificate and the
+renewals alike. Leave the CDN&rsquo;s own HTTP-to-HTTPS redirect off: Caddy redirects already, and
+the challenge must reach it over plain HTTP. Then:</p><ul><li><strong>Cloudflare</strong>: SSL/TLS mode <em>Full (strict)</em>; when the zone has another mode for other
+names, a <em>Configuration Rule</em> for this hostname sets it for this one alone. <em>Always Use HTTPS</em>
+off (above). Its header is <code>CF-Connecting-IP</code>, which it sets and nobody can change. For the
+secret, add a <em>Request Header Transform Rule</em> for the hostname that sets <code>X-Origin-Secret</code>
+to the value of <code>INATRACE_ORIGIN_SECRET</code>. Tested this way: the first certificate, a new one
+behind the proxy, the client&rsquo;s address in the backend&rsquo;s records, 403 around it; step by step
+in the <a href=/inatrace/platform/deploy-example-gcp-cloudflare/>example</a>
+.</li><li><strong>CloudFront</strong>: add <code>CloudFront-Viewer-Address</code> to the origin request policy (it is not sent by
+default), and <code>X-Origin-Secret</code> as an origin custom header.</li><li><strong>Fastly</strong>: <code>Fastly-Client-IP</code> can be set by the client unless your service overwrites it with
+<code>client.ip</code>; do that, and add <code>X-Origin-Secret</code> to requests to the origin.</li><li><strong>Akamai</strong>: enable <code>True-Client-IP</code>, and add <code>X-Origin-Secret</code> to requests to the origin.</li></ul><p>Without the secret, limit ports 80 and 443 to the CDN&rsquo;s published address ranges in the cloud&rsquo;s
+firewall, and keep them up to date. That stops anyone else reaching the server directly, but the
+ranges are shared by all of the CDN&rsquo;s customers: another account on it can still reach your
+server around your own rules. Only the secret ties the server to your account.</p><h3 id=behind-a-load-balancer>Behind a load balancer</h3><p>Point the domain at it, and have it forward to the server&rsquo;s port 443 over HTTPS (port 80 too,
+for the Let&rsquo;s Encrypt challenge). It must talk to the server over the private network: Caddy
+trusts <code>X-Forwarded-For</code> only from private addresses.</p><p>A load balancer that only passes TCP through, keeping the client&rsquo;s address (AWS NLB, for one),
+adds no header: use <code>direct</code>.</p><h2 id=for-scripts-and-agents>For scripts and agents</h2><p>Every command takes <code>--json</code>: JSON Lines on stdout instead of the screen, nothing asked
+(<a href=/inatrace/platform/cli/#json>CLI → JSON</a>
+). For <code>deploy</code>, plans, the <code>init</code> summary, the status, the backups
+and the logs come as data, and a missing answer as an <code>error</code> event naming its flag.</p><h2 id=by-hand>By hand</h2><p>The CLI runs these over ssh; without it, on the server:</p><ol><li><p>Copy <a href=https://github.com/agstack/inatrace-platform/blob/main/deploy/server><code>deploy/server/</code></a>
+to <code>~/inatrace</code>, with
+<a href=https://github.com/agstack/inatrace-platform/blob/main/deploy/.env.example><code>deploy/.env.example</code></a>
+as <code>~/inatrace/.env</code> (<code>chmod 600</code>) and
+<a href=https://github.com/agstack/inatrace-platform/blob/main/deploy/backend.local.properties><code>deploy/backend.local.properties</code></a>
+.</p></li><li><p>Fill in <code>.env</code>; the secrets are any long random strings of letters and digits
+(<code>openssl rand -hex 24</code>).</p></li><li><p>In <code>~/inatrace</code>:</p><pre tabindex=0><code>docker compose up -d          # start, or apply a change
+./backup.sh                   # back up
+./restore.sh [&lt;time&gt;]         # list or restore backups
+docker compose ps             # status
+docker compose logs backend   # logs
+</code></pre></li><li><p>The first admin, after registering:</p><pre tabindex=0><code>docker compose exec -u mysql mysql sh -c &#39;mysql -uroot -p&#34;$MYSQL_ROOT_PASSWORD&#34; inatrace -e \
+  &#34;UPDATE User SET role=\&#34;SYSTEM_ADMIN\&#34;, status=\&#34;ACTIVE\&#34; WHERE email=\&#34;you@example.org\&#34;&#34;&#39;
+</code></pre></li></ol><h2 id=on-the-server>On the server</h2><pre tabindex=0><code>~/inatrace
+├── .env, backend.local.properties   the instance&#39;s settings
+├── .deployed                        who deployed it last, from which platform commit
+├── compose.yaml                     Caddy, frontend, backend, MySQL; Beszel (monitoring)
+├── Caddyfile, caddy/                the edge: one file per choice in .env
+├── backend.properties               the backend&#39;s fixed settings
+├── backup.sh, restore.sh
+└── backups/
+</code></pre><p>Every container has a health check, which <code>status</code> shows: MySQL answers, the backend answers
+HTTP (its <code>/actuator/health</code> needs a login, so a request without one, answered 401, stands in),
+the frontend serves its page, Caddy answers on port 80. Caddy&rsquo;s admin API is off: its
+configuration is the <code>Caddyfile</code>, and <code>up</code> restarts it when that changes.</p><p>No container runs as root: Caddy runs as uid 10001, the frontend as <code>nginx</code>, the backend and the
+backup scripts&rsquo; file copies as the backend image&rsquo;s user, the monitoring as uid 10003, and MySQL
+as <code>mysql</code> (its entrypoint
+starts as root and switches, as in the official image). None can gain privileges
+(<code>no-new-privileges</code>, which also disarms setuid binaries in the images), and all Linux
+capabilities are dropped, but the few Caddy&rsquo;s binary and MySQL&rsquo;s entrypoint need. The Docker
+daemon itself is root, which is why the <code>docker</code> group is as good as root.</p><p>MySQL&rsquo;s data, the uploads and Caddy&rsquo;s certificates live in Docker volumes (<code>inatrace_mysql</code>,
+<code>inatrace_storage</code>, <code>inatrace_caddy-data</code>) that survive <code>docker compose down</code>, but not
+<code>down --volumes</code>.</p><h2 id=troubleshooting>Troubleshooting</h2><ul><li><strong>The site does not answer over HTTPS, with a domain</strong>: Caddy could not get the certificate.
+<code>inatrace deploy logs &lt;name> caddy</code> says why: the DNS record does not point at the server yet,
+or ports 80/443 are closed. It retries on its own.</li><li><strong>The browser warns about the certificate</strong>, by IP address: expected, it is self-signed. To
+trust it on your machine, import Caddy&rsquo;s root, from
+<code>docker compose exec caddy cat /data/caddy/pki/authorities/local/root.crt</code>.</li><li><strong>Every request gets <code>403</code></strong>: <code>INATRACE_ORIGIN_SECRET</code> is set, and the request did not carry
+it: set up the CDN to send it, or empty the setting and run <code>up</code>.</li><li><strong><code>up</code> waits and gives up</strong>: the backend did not start; <code>deploy logs &lt;name> backend</code>. A
+changed <code>INATRACE_DB_PASSWORD</code> is a common cause: MySQL keeps the password it was created with.</li><li><strong>A command was interrupted</strong> (Ctrl+C, a dropped connection): run the same command again,
+every one is safe to repeat. An install left halfway finishes on its own, or at the next
+<code>prepare</code>. When sudo asks a password, Ctrl+C goes to the server: if it does not stop, press
+Enter then <code>~.</code> to drop the connection.</li><li><strong>The server&rsquo;s package manager is busy</strong>, or <strong>apt is busy</strong>, <strong>dnf is busy</strong>: something else
+holds apt&rsquo;s lock, or a dnf runs, usually the server updating itself for a few minutes after it
+was created. <code>init</code> checks it (reading <code>/proc/locks</code>, and whether a dnf runs; no <code>sudo</code>) and
+leaves the install for later; nothing waits. Try <code>inatrace deploy prepare &lt;name></code> again in a
+while.</li><li><strong><code>docker compose</code> does not run over ssh</strong>: Docker, rsync or cron is not installed
+(<code>inatrace deploy prepare &lt;name></code>), or your user is not in the <code>docker</code> group yet (log in
+again after <code>usermod</code>): see <a href=#the-server>The server</a>
+.</li></ul></div></main></div></div><footer class="td-footer row d-print-none"><div class=container-fluid><div class="row mx-md-2"><div class="td-footer__left col-6 col-sm-4 order-sm-1"><ul class=td-footer__links-list><li class=td-footer__links-item data-bs-toggle=tooltip title=Discord aria-label=Discord><a href=https://discord.gg/k8mAJHxKYj aria-label=Discord target=_blank rel=noopener><i class="fab fa-discord"></i></a></li></ul></div><div class="td-footer__right col-6 col-sm-4 order-sm-3"><ul class=td-footer__links-list><li class=td-footer__links-item data-bs-toggle=tooltip title=GitHub aria-label=GitHub><a href=https://github.com/agstack aria-label=GitHub target=_blank rel=noopener><i class="fab fa-github"></i></a></li></ul></div><div class="td-footer__center col-12 col-sm-4 py-2 order-sm-2"><span class=td-footer__copyright>&copy;
+2026
+<span class=td-footer__authors>The AgStack Foundation</span></span><span class=td-footer__all_rights_reserved>All Rights Reserved</span><p class="td-footer__license mt-2 small">Documentation licensed <a href=/contributing/licensing/>CC BY-SA 4.0</a>, except imported pages, which follow their source repository.</p></div></div></div></footer></div><script src=/js/main.min.61a9ca1fd3036ed732abdc8e84b9bd4b1237136704f25a1004c3993ebf6a68ea.js integrity="sha256-YanKH9MDbtcyq9yOhLm9SxI3E2cE8loQBMOZPr9qaOo=" crossorigin=anonymous></script><script defer src=/js/plugins/click-to-copy.3cca71c9acfa59bc8c018d6e77353b6f6a9bc6c577b6e91f31a59c8758c8a036.js integrity="sha256-PMpxyaz6WbyMAY1udzU7b2qbxsV3tukfMaWch1jIoDY=" crossorigin=anonymous></script><script type=application/json data-docsy-plugin=mermaid>{"options":{},"url":"https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs"}</script><script defer src=/js/plugins/mermaid.906f90bbd27869ceeeea378a0c3eec08459a6605674f3140ba52d77a4febd220.js integrity="sha256-kG+Qu9J4ac7u6jeKDD7sCEWaZgVnTzFAulLXek/r0iA=" crossorigin=anonymous></script><script src=/js/plugins/tabpane-persist.d14334f51386faeefb7f976f7df59c450aa780ebb6abe69c77d96f28f9fe2122.js integrity="sha256-0UM09ROG+u77f5dvffWcRQqngOu2q+acd9lvKPn+ISI=" crossorigin=anonymous></script></body></html>

@@ -64,6 +64,7 @@ and sends mail over SMTP.
 |---|---|---|
 | [inatrace-frontend](https://github.com/agstack/inatrace-frontend) | Angular, TypeScript | [Web frontend](frontend/) — imported from its `docs/` |
 | [inatrace-backend](https://github.com/agstack/inatrace-backend) | Java, Spring Boot | [Backend](backend/) — imported from its `docs/` |
+| [inatrace-mobile](https://github.com/agstack/inatrace-mobile) | Expo, React Native, TypeScript | [Mobile app](mobile/) — imported from its `docs/` |
 | [inatrace-platform](https://github.com/agstack/inatrace-platform) | Python CLI, Docker Compose, Caddy | [Platform](platform/) — imported from its `docs/` |
 
 ## License

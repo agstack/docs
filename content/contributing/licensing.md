@@ -46,6 +46,7 @@ drafted for.
 | [PANCAKE](../../pancake/) | [`agstack/pancake`](https://github.com/agstack/pancake) | [EUPL-1.2](https://github.com/agstack/pancake/blob/main/LICENSE) |
 | [INATrace web frontend](../../inatrace/frontend/) | [`agstack/inatrace-frontend`](https://github.com/agstack/inatrace-frontend) | [MPL-2.0](https://github.com/agstack/inatrace-frontend/blob/main/LICENSE) |
 | [INATrace backend](../../inatrace/backend/) | [`agstack/inatrace-backend`](https://github.com/agstack/inatrace-backend) | [MPL-2.0](https://github.com/agstack/inatrace-backend/blob/main/LICENSE) |
+| [INATrace mobile app](../../inatrace/mobile/) | [`agstack/inatrace-mobile`](https://github.com/agstack/inatrace-mobile) | [MPL-2.0](https://github.com/agstack/inatrace-mobile/blob/main/LICENSE) |
 | [INATrace platform](../../inatrace/platform/) | [`agstack/inatrace-platform`](https://github.com/agstack/inatrace-platform) | [Apache-2.0](https://github.com/agstack/inatrace-platform/blob/main/LICENSE) |
 
 None of EUPL-1.2, MPL-2.0 or Apache-2.0 is CC BY-SA 4.0, and each carries its own

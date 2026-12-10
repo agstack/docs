@@ -17,3 +17,7 @@
 	path = external/inatrace-platform
 	url = https://github.com/agstack/inatrace-platform.git
 	branch = main
+[submodule "external/inatrace-mobile"]
+	path = external/inatrace-mobile
+	url = https://github.com/agstack/inatrace-mobile.git
+	branch = main

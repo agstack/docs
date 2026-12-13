@@ -67,6 +67,8 @@ and sends mail over SMTP.
 | [inatrace-mobile](https://github.com/agstack/inatrace-mobile) | Expo, React Native, TypeScript | [Mobile app](mobile/) — imported from its `docs/` |
 | [inatrace-platform](https://github.com/agstack/inatrace-platform) | Python CLI, Docker Compose, Caddy | [Platform](platform/) — imported from its `docs/` |
 
+The [maintainer handover](maintenance/) records the project's state at 3.0.0 and who maintains it from January 2027.
+
 ## License
 
 The INATrace application repositories (backend, frontend, mobile) are licensed under the

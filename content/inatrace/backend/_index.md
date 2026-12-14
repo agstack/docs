@@ -3,7 +3,7 @@ title: Backend
 linkTitle: Backend
 weight: 20
 description: >
-  The Java API — a Spring Boot REST service over MySQL, serving the web frontend
+  The Java API — a Spring Boot REST service over MySQL or PostgreSQL, serving the web frontend
   and the mobile app.
 cascade:
   imported_from: agstack/inatrace-backend

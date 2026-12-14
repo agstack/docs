@@ -25,7 +25,13 @@
   repo-root-relative: docs/../x is x. `blob/` also works for directories, as
   GitHub redirects it to `tree/`.
 */ -}}
-{{- $outside := and $.Page.Params.imported_file (not $u.IsAbs) (hasPrefix $u.Path "../") -}}
+{{- /*
+  Only the top level of a repository's docs/ is imported, so a link from an
+  imported page into a docs/ subdirectory (`api-auth-coverage/README.md`) has no
+  page here either: it goes to GitHub the same way.
+*/ -}}
+{{- $sub := and (not (hasPrefix $u.Path "../")) (strings.Contains $u.Path "/") -}}
+{{- $outside := and $.Page.Params.imported_file (not $u.IsAbs) (not $u.Host) (or (hasPrefix $u.Path "../") $sub) -}}
 {{- if $outside -}}
   {{- $rel := path.Clean (printf "docs/%s" $u.Path) -}}
   {{- if hasPrefix $rel "../" -}}

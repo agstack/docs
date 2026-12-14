@@ -69,6 +69,5 @@ and sends mail over SMTP.
 
 ## License
 
-The INATrace application repositories (backend, frontend, mobile) are licensed under the
-**Mozilla Public License 2.0** (MPL-2.0). `inatrace-platform`, the tooling that runs and
-deploys them, is licensed under the **Apache License 2.0** (Apache-2.0).
+The INATrace repositories (backend, frontend, mobile, and `inatrace-platform`, the tooling
+that runs and deploys them) are licensed under the **Mozilla Public License 2.0** (MPL-2.0).
